@@ -880,7 +880,7 @@ if(CUDA_USE_STATIC_CUDA_RUNTIME)
 
     # Many of the FindXYZ CMake comes with makes use of try_compile with int main(){return 0;}
     # as the source file.  Unfortunately this causes a warning with -Wstrict-prototypes and
-    # -Werror causes the try_compile to fail.  We will just temporarily disable other flags
+    # -Wno-error causes the try_compile to fail.  We will just temporarily disable other flags
     # when doing the find_package command here.
     set(_cuda_cmake_c_flags ${CMAKE_C_FLAGS})
     set(CMAKE_C_FLAGS "-fPIC")

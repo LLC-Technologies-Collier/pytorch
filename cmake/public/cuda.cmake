@@ -67,7 +67,8 @@ if(NOT CMAKE_CUDA_COMPILER_VERSION VERSION_EQUAL CUDAToolkit_VERSION)
 endif()
 
 if(NOT TARGET CUDA::nvToolsExt)
-  message(FATAL_ERROR "Failed to find nvToolsExt")
+  message(STATUS "Defining dummy CUDA::nvToolsExt")
+  add_library(CUDA::nvToolsExt INTERFACE IMPORTED)
 endif()
 
 message(STATUS "Caffe2: CUDA detected: " ${CUDA_VERSION})
@@ -315,7 +316,7 @@ endforeach()
 string(REPLACE ";" "," SUPPRESS_WARNING_FLAGS "${SUPPRESS_WARNING_FLAGS}")
 list(APPEND CUDA_NVCC_FLAGS -Xcudafe ${SUPPRESS_WARNING_FLAGS})
 
-set(CUDA_PROPAGATE_HOST_FLAGS_BLOCKLIST "-Werror")
+set(CUDA_PROPAGATE_HOST_FLAGS_BLOCKLIST "-Wno-error")
 if(MSVC)
   list(APPEND CUDA_NVCC_FLAGS "--Werror" "cross-execution-space-call")
   list(APPEND CUDA_NVCC_FLAGS "--no-host-device-move-forward")

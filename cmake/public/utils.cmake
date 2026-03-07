@@ -530,7 +530,7 @@ include(CheckCXXCompilerFlag)
 # CHeck if given flag is supported and append it to provided outputvar
 # Also define HAS_UPPER_CASE_FLAG_NAME variable
 # Usage:
-#   append_cxx_flag_if_supported("-Werror" CMAKE_CXX_FLAGS)
+#   append_cxx_flag_if_supported("-Wno-error" CMAKE_CXX_FLAGS)
 function(append_cxx_flag_if_supported flag outputvar)
     string(TOUPPER "HAS${flag}" _FLAG_NAME)
     string(REGEX REPLACE "[=-]" "_" _FLAG_NAME "${_FLAG_NAME}")
